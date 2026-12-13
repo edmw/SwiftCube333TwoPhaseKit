@@ -1,0 +1,31 @@
+# SwiftPM build artifacts.
+# NOTE (shared / cross-platform checkouts): the in-repo ".build" is written by
+# whichever platform builds in place. When building on a second platform
+# (e.g. Linux container vs. macOS host sharing the same checkout), always pass
+# an out-of-tree scratch path so the platforms don't clobber each other:
+#   swift build --scratch-path <path-outside-the-repo>
+# The ".build-cache/" entry below covers a scratch dir kept inside the repo.
+.build/
+.build-cache/
+Packages/
+Package.pins
+.swiftpm/
+
+# Xcode user state and build products.
+xcuserdata/
+*.xcuserdatad/
+DerivedData/
+build/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# macOS.
+.DS_Store
+
+# Crash dumps (e.g. from native tooling on Linux/macOS).
+core
+core.*
+
+# Secrets must never be committed (ignore defensively; don't rely on it).
+.env
+.netrc
