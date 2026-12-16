@@ -10,8 +10,8 @@ identifier_name:
   excluded: [
         # used in algorithms
 	'a', 'b', 'c', 'd', 'e', 'i', 'j', 'f', 
-        'k', 'm', 'n', 'o', 'p', 's', 'r', 't', 'v',
-	'lm', 'rl', 'ud', 'rd', 'fb', 'l1',
+        'k', 'm', 'n', 'o', 'p', 's', 'r', 'v',
+	'lm', 'rl', 'ud', 'fb', 'l1',
         # cubing terminology
 	'U',
 	'R',
@@ -19,9 +19,6 @@ identifier_name:
 	'D', 
 	'L', 
 	'B',
-	'UR', 'UF', 'UL', 'UB',
-	'DR', 'DF', 'DL', 'DB',
-	'FR', 'FL', 'BL', 'BR',
         'U1', 'U2', 'U3', 'U4', 'U5', 'U6', 'U7', 'U8', 'U9',
 	'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9',
 	'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9',
@@ -35,9 +32,7 @@ identifier_name:
         'Lx1', 'Lx2', 'Lx3',
         'Bx1', 'Bx2', 'Bx3',
         # cubing data
-	'ca', 'ea', 'eo', 'co', 'ep', 'cp',
-        # general
-	'^id$'
+	'ca', 'ea', 'eo', 'co', 'ep', 'cp'
   ]
 trailing_comma:
   mandatory_comma: true
