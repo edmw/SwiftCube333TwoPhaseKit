@@ -6,6 +6,7 @@ import PackageDescription
 
 // Conditionally disable SwiftLint plugin in environments without GitHub access
 let useSwiftLint = ProcessInfo.processInfo.environment["USE_SWIFTLINT"] != "0"
+
 let package = Package(
     name: "SwiftCube333TwoPhaseKit",
     platforms: [
