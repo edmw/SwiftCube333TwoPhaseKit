@@ -1,8 +1,11 @@
 // swift-tools-version: 6.2
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
+import Foundation
 import PackageDescription
 
+// Conditionally disable SwiftLint plugin in environments without GitHub access
+let useSwiftLint = ProcessInfo.processInfo.environment["USE_SWIFTLINT"] != "0"
 let package = Package(
     name: "SwiftCube333TwoPhaseKit",
     platforms: [
@@ -14,13 +17,13 @@ let package = Package(
             targets: ["SwiftCube333TwoPhaseKit"],
         ),
     ],
-    dependencies: [
+    dependencies: useSwiftLint ? [
         .package(url: "https://github.com/SimplyDanny/SwiftLintPlugins", from: "0.65.1"),
-    ],
+    ] : [],
     targets: [
         .target(
             name: "SwiftCube333TwoPhaseKit",
-            plugins: [.plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLintPlugins")],
+            plugins: useSwiftLint ? [.plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLintPlugins")] : [],
         ),
         .executableTarget(
             name: "Benchmark",
