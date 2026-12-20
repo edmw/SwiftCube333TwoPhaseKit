@@ -29,22 +29,23 @@ final public class Solver: Sendable {
     ///   - faceletString: The cube state encoded as a facelet string
     ///         (one character per sticker).
     ///   - maxDepth: The maximum allowed solution length in face turns.
+    ///     Default: 21.
     ///   - probeMax: Upper bound on the number of search probes before
-    ///         aborting.
+    ///     aborting. Default: 1 000 000.
     ///   - probeMin: Minimum number of probes to perform before
-    ///         accepting an early solution.
+    ///     accepting an early solution. Default: 500.
     ///   - options: Solver configuration flags that influence search
-    ///         strategy and output.
+    ///     strategy and output. Default: `[]`.
     /// - Returns: A `SolverSearchResult` describing either a found
     ///     solution or why none was found.
     /// - Throws: `SolverError` if the given facelet string is invalid or
     ///     represents an unsolvable cube.
     public func search(
         faceletString: String,
-        maxDepth: Int,
-        probeMax: Int64,
-        probeMin: Int64,
-        options: SolverOptions
+        maxDepth: Int = 21,
+        probeMax: Int64 = 1_000_000,
+        probeMin: Int64 = 500,
+        options: SolverOptions = []
     ) throws -> SolverSearchResult {
         let cubieCube: CubieCube
 

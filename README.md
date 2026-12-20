@@ -24,12 +24,12 @@ import SwiftCube333TwoPhaseKit
 
 let solver = Solver()
 let result = try! solver.search(
-    faceletString: "DUUBULDBFRBFRRULLLBRDFFFBLURDBFDFDRFRULBLUFDURRBLBDUDL",
-    maxDepth: 21,
-    probeMax: 100_000_000,
-    probeMin: 0,
-    options: []
+    faceletString: "DUUBULDBFRBFRRULLLBRDFFFBLURDBFDFDRFRULBLUFDURRBLBDUDL"
 )
+// All parameters after faceletString are defaulted (same defaults as
+// SwiftCube444ThreePhaseKit: maxDepth 21, probeMax 1_000_000, probeMin 500,
+// options []) — override only what you need:
+// try! solver.search(faceletString: state, options: [.guaranteeOptimalSolution])
 
 switch result {
 case .success(let solution, _):
@@ -45,10 +45,10 @@ case .noSolution(let reason):
 #### Parameters
 
 - **faceletString**: The cube state as a 54-character string (see [The Facelet String](#the-facelet-string)).
-- **maxDepth**: The maximum solution length in face turns. The search only accepts solutions up to this length.
-- **probeMax**: An upper bound for the number of search probes, acting as a safeguard against very long searches.
-- **probeMin**: The minimum number of probes the search performs before accepting a first solution. Larger values trade search time for shorter solutions.
-- **options**: A `SolverOptions` set that controls the search strategy and the output format:
+- **maxDepth** (default 21): The maximum solution length in face turns. The search only accepts solutions up to this length.
+- **probeMax** (default 1 000 000): An upper bound for the number of search probes, acting as a safeguard against very long searches.
+- **probeMin** (default 500): The minimum number of probes the search performs before accepting a first solution. Larger values trade search time for shorter solutions.
+- **options** (default `[]`): A `SolverOptions` set that controls the search strategy and the output format:
   - `.guaranteeOptimalSolution`: Search for a provably optimal solution; can increase search time.
   - `.generateInverseSolution`: Return the inverse of the found solution instead of the forward sequence.
   - `.measureSearchDuration`: Measure the search time and report it in the result.
